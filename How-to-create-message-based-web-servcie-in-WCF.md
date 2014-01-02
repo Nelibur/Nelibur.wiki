@@ -25,7 +25,7 @@ It's as simple as possible
 ```
 > **Note:** You can use all from WCF
 
-## Step 3: Configure WCF service
+## Step 2: Configure WCF service
 ```xml
 <!--WCF-->
 <system.serviceModel>
