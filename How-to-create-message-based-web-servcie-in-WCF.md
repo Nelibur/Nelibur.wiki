@@ -56,8 +56,10 @@ Now you can implement any [CRUD](http://en.wikipedia.org/wiki/Create,_read,_upda
 For example: `ClientProcessor` implements Post, Get, Delete and Put operations above a Client
 
 ```csharp
-public sealed class ClientProcessor : IPostWithResponse<CreateClientRequest>, IGetWithResponse<GetClientRequest>,
-                                    IDelete<DeleteClientRequest>, IPutWithResponse<UpdateClientRequest>
+public sealed class ClientProcessor : IPostWithResponse<CreateClientRequest>,
+                                    IGetWithResponse<GetClientRequest>,
+                                    IDelete<DeleteClientRequest>,
+                                    IPutWithResponse<UpdateClientRequest>
 {
     private static List<Client> _clients = new List<Client>();
 
