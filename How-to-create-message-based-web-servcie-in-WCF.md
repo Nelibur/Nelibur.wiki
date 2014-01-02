@@ -27,25 +27,25 @@ It's as simple as possible
 
 ## Step 3: Configure WCF service
 ```xml
-    <!--WCF-->
-    <system.serviceModel>
-        <services>
-            <service name="SimpleSoapService.SampleSoapService">
-                <endpoint address="http://localhost:5060/service" binding="basicHttpBinding"
-                          bindingConfiguration="ServiceBinding"
-                          contract="Nelibur.ServiceModel.Contracts.ISoapService" />
-            </service>
-        </services>
-        <bindings>
-            <basicHttpBinding>
-                <binding name="ServiceBinding">
-                    <security mode="None">
-                        <transport clientCredentialType="None" />
-                    </security>
-                </binding>
-            </basicHttpBinding>
-        </bindings>
-    </system.serviceModel>
+<!--WCF-->
+<system.serviceModel>
+	<services>
+		<service name="SimpleSoapService.SampleSoapService">
+			<endpoint address="http://localhost:5060/service" binding="basicHttpBinding"
+					  bindingConfiguration="ServiceBinding"
+					  contract="Nelibur.ServiceModel.Contracts.ISoapService" />
+		</service>
+	</services>
+	<bindings>
+		<basicHttpBinding>
+			<binding name="ServiceBinding">
+				<security mode="None">
+					<transport clientCredentialType="None" />
+				</security>
+			</binding>
+		</basicHttpBinding>
+	</bindings>
+</system.serviceModel>
 ```
 > **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.ISoapService`. It's the 'ServiceContract'. The `ISoapService` uses [`Message`](http://msdn.microsoft.com/en-us/library/ms734675.aspx). It's an abstraction of Request and Response in WCF 
 
