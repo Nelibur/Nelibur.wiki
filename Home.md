@@ -1,9 +1,9 @@
 # Welcome to the Nelibur wiki!
 
+> Pre Requirement - you should be familiar with WCF, if not, could you please take a look [What Is Windows Communication Foundation](http://msdn.microsoft.com/en-us/library/ms731082.aspx)
+
 ## What to read
 * [Nelibur on Codeproject](http://www.codeproject.com/Articles/598157/Message-based-web-service-in-WCF)
-
-> Pre Requirement - you should be familiar with WCF, if not, could you please take a look [What Is Windows Communication Foundation](http://msdn.microsoft.com/en-us/library/ms731082.aspx)
 
 # Documentation
 * [Why Nelibur with WCF?](https://github.com/Nelibur/Nelibur/wiki/Why-Nelibur-with-WCF)
