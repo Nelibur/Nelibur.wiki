@@ -51,4 +51,4 @@ It's as simple as possible
 
 ## Step 3: Create message processor
 
-Now you Implement any CRUD operation, on any your Data contract object and forget about `ServiceContract`
+Now you Implement any CRUD operation, on any your [Data Transfer Object](http://martinfowler.com/eaaCatalog/dataTransferObject.html) and forget about `ServiceContract`
