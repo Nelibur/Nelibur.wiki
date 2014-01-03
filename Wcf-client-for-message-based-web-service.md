@@ -21,7 +21,7 @@
 ## Step 2: Create instance of SoapServiceClient
 `SoapServiceClient` requires only one parameter - WCF client endpoint name
 
-`var client = new ("NeliburSoapService");`
+`var client = new SoapServiceClient("NeliburSoapService");`
 
 ## Final Step: Use it
 ```csharp
@@ -52,3 +52,4 @@ var deleteRequest = new DeleteClientRequest
     };
 client.Delete(deleteRequest);
 ```
+> **Note:** SoapServiceClient've appropriate **Async** operations: DeleteAsync, GetAsync, PostAsync, PutAsync
