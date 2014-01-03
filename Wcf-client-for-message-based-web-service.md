@@ -18,11 +18,12 @@
 ```
 > **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.ISoapService`. It's the 'ServiceContract'. 
 
-## Step 2: Create instance of `SoapServiceClient` by endpoint name
+## Step 2: Create instance of SoapServiceClient
+`SoapServiceClient` requires only one parameter - WCF client endpoint name
 
-`var client = new SoapServiceClient("NeliburSoapService");`
+`var client = new ("NeliburSoapService");`
 
-### ## Final Step: Use it
+## Final Step: Use it
 ```csharp
 var client = new SoapServiceClient("NeliburSoapService");
 
