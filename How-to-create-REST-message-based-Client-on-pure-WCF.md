@@ -11,21 +11,21 @@
     <client>
         <endpoint name="NeliburRestService" address="http://localhost:9092/webhost"
                     binding="webHttpBinding"
-                    contract="Nelibur.ServiceModel.Contracts.IRestService">
+                    contract="Nelibur.ServiceModel.Contracts.IJsonService">
         </endpoint>
     </client>
 </system.serviceModel>
 ```
-> **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.IRestService`. It's the 'ServiceContract'. 
+> **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.IJsonService`. It's the 'ServiceContract'. 
 
-## Step 2: Create instance of RestServiceClient
+## Step 2: Create instance of JsonServiceClient
 `SoapServiceClient` requires only one parameter - WCF client endpoint name
 
-`var client = new RestServiceClient("NeliburRestService");`
+`var client = new JsonServiceClient("NeliburRestService");`
 
 ## Final Step: Use it
 ```csharp
-var client = new RestServiceClient("NeliburRestService");
+var client = new JsonServiceClient("NeliburRestService");
 
 var createRequest = new CreateClientRequest
     {
