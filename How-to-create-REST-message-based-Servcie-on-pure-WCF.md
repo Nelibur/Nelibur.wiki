@@ -10,7 +10,7 @@ It's as simple as possible
 
 ```csharp
 [ServiceBehavior(InstanceContextMode = InstanceContextMode.PerCall)]
-public sealed class SampleWebService : IRestService
+public sealed class SampleWebService : IJsonService
 {
     public void Delete(Message message)
     {
@@ -67,12 +67,12 @@ public sealed class SampleWebService : IRestService
                 </baseAddresses>
             </host>
             <endpoint binding="webHttpBinding"
-                        contract="Nelibur.ServiceModel.Contracts.IRestService" />
+                        contract="Nelibur.ServiceModel.Contracts.IJsonService" />
         </service>
     </services>
 </system.serviceModel>
 ```
-> **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.IRestService`. It's the 'ServiceContract'. The `IRestService` uses [`Message`](http://msdn.microsoft.com/en-us/library/ms734675.aspx). It's an abstraction of Request and Response in WCF 
+> **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.IJsonService`. It's the 'ServiceContract'. The `IRestService` uses [`Message`](http://msdn.microsoft.com/en-us/library/ms734675.aspx). It's an abstraction of Request and Response in WCF 
 
 ## Step 3: Create message processor
 
