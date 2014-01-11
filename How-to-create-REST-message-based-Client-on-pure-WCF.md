@@ -4,28 +4,21 @@
 * Manual download (Nuget package is coming soon)
 * Add reference on Nelibur
 
-## Step 1: Configure WCF service client
-```xml
-<!--WCF-->
-<system.serviceModel>
-    <client>
-        <endpoint name="NeliburRestService" address="http://localhost:9092/webhost"
-                    binding="webHttpBinding"
-                    contract="Nelibur.ServiceModel.Contracts.IJsonService">
-        </endpoint>
-    </client>
-</system.serviceModel>
+## Step 1: Create instance of JsonServiceClient
+`SoapServiceClient` requires the same paramas as [HttpClient](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)
+
+For example:
+
+```csharp
+var serviceAddress = "http://localhost:9092/webhost"
+var client = new JsonServiceClient(serviceAddress);
 ```
-> **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.IJsonService`. It's the 'ServiceContract'. 
-
-## Step 2: Create instance of JsonServiceClient
-`SoapServiceClient` requires only one parameter - WCF client endpoint name
-
-`var client = new JsonServiceClient("NeliburRestService");`
 
 ## Final Step: Use it
 ```csharp
-var client = new JsonServiceClient("NeliburRestService");
+
+var serviceAddress = "http://localhost:9092/webhost"
+var client = new JsonServiceClient(serviceAddress);
 
 var createRequest = new CreateClientRequest
     {
