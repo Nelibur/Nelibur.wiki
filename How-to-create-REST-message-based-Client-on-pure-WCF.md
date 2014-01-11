@@ -5,7 +5,7 @@
 * Add reference on Nelibur
 
 ## Step 1: Create instance of JsonServiceClient
-`SoapServiceClient` requires the same paramas as [HttpClient](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)
+`JsonServiceClient` requires the same paramas as [HttpClient](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)
 
 For example:
 
