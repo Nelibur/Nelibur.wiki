@@ -7,8 +7,8 @@
 ***
 
 * Getting Started
-  1. [How to create REST message based Servcie on pure WCF](https://github.com/Nelibur/Nelibur/wiki/How-to-create-REST-message-based-Servcie-on-pure-WCF)
-  2. [How to use REST message based Client](https://github.com/Nelibur/Nelibur/wiki/How-to-use-REST-message-based-Client)
-  3. [How to create SOAP message based Servcie on pure WCF](https://github.com/Nelibur/Nelibur/wiki/WCF-client-for-message-based-web-service)
-  4. [How to use SOAP message based Client](https://github.com/Nelibur/Nelibur/wiki/How-to-use-SOAP-message-based-Client)
+  1. [How to create RESTful message based Servcie on pure WCF](https://github.com/Nelibur/Nelibur/wiki/How-to-create-REST-message-based-Servcie-on-pure-WCF)
+  2. [How to use RESTful message based Client](https://github.com/Nelibur/Nelibur/wiki/How-to-use-REST-message-based-Client)
+  3. [How to create SOAP message based Servcie on pure WCF](https://github.com/Nelibur/Nelibur/wiki/How-to-create-message-based-web-servcie-in-WCF)
+  4. [How to create SOAP message based Client](https://github.com/Nelibur/Nelibur/wiki/How-to-use-SOAP-message-based-Client)
   5. [[Example Projects]]
