@@ -7,7 +7,6 @@
 
 # Documentation
 * [Why Nelibur on pure WCF?](https://github.com/Nelibur/Nelibur/wiki/Why-Nelibur-on-pure-WCF)
-* [Data Transfer Object in WCF: to be, or not to be](http://stackoverflow.com/questions/11875736/should-a-client-application-communicate-to-a-wcf-service-using-real-model-classe/11890090#11890090)
 
 The documentation describes how to create ***message based web service on pure WCF***
 * Getting Started
