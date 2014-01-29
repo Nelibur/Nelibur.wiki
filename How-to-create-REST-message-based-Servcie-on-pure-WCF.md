@@ -14,42 +14,42 @@ public sealed class SampleWebService : IJsonService
 {
     public void Delete(Message message)
     {
-        RestServcieProcessor.Process(message);
+        RestServiceProcessor.Process(message);
     }
 
     public Message DeleteWithResponse(Message message)
     {
-        return RestServcieProcessor.ProcessWithResponse(message);
+        return RestServiceProcessor.ProcessWithResponse(message);
     }
 
     public void Get(Message message)
     {
-        RestServcieProcessor.Process(message);
+        RestServiceProcessor.Process(message);
     }
 
     public Message GetWithResponse(Message message)
     {
-        return RestServcieProcessor.ProcessWithResponse(message);
+        return RestServiceProcessor.ProcessWithResponse(message);
     }
 
     public void Post(Message message)
     {
-        RestServcieProcessor.Process(message);
+        RestServiceProcessor.Process(message);
     }
 
     public Message PostWithResponse(Message message)
     {
-        return RestServcieProcessor.ProcessWithResponse(message);
+        return RestServiceProcessor.ProcessWithResponse(message);
     }
 
     public void Put(Message message)
     {
-        RestServcieProcessor.Process(message);
+        RestServiceProcessor.Process(message);
     }
 
     public Message PutWithResponse(Message message)
     {
-        return RestServcieProcessor.ProcessWithResponse(message);
+        return RestServiceProcessor.ProcessWithResponse(message);
     }
 }
 ```
@@ -72,7 +72,7 @@ public sealed class SampleWebService : IJsonService
     </services>
 </system.serviceModel>
 ```
-> **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.IJsonService`. It's the 'ServiceContract'. The `IRestService` uses [`Message`](http://msdn.microsoft.com/en-us/library/ms734675.aspx). It's an abstraction of Request and Response in WCF 
+> **Note:** Take a look on the service contract `Nelibur.ServiceModel.Contracts.IJsonService`. It's the 'ServiceContract'. The `IJsonService` uses [`Message`](http://msdn.microsoft.com/en-us/library/ms734675.aspx). It's an abstraction of Request and Response in WCF 
 
 ## Step 3: Create message processor
 
@@ -128,7 +128,7 @@ The example the same as for SOAP message based service client, because all code 
 
 In our example we've Post, Get, Delete and Put operations, so here's Bind
 ```csharp
-new RestServcieProcessor()
+new RestServiceProcessor()
     .Bind<CreateClientRequest, ClientProcessor>()
     .Bind<UpdateClientRequest, ClientProcessor>()
     .Bind<DeleteClientRequest, ClientProcessor>()
