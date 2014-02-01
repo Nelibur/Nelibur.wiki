@@ -1,4 +1,4 @@
-> Note - Nelibur's based on WCF, so you have all the power of **WCF**
+> Note - Nelibur's based on WCF and you certainly have all the power of the **WCF**
 
 ## Step 0: Install Nelibur
 * [Install Nelibur via NuGet](https://www.nuget.org/packages/Nelibur/)
