@@ -1,8 +1,7 @@
 > Note - Nelibur's based on WCF, so you have all the power of **WCF**
 
 ## Step 0: Install Nelibur
-* Manual download (Nuget package is coming soon)
-* Add reference on Nelibur
+* [Install Nelibur via NuGet](https://www.nuget.org/packages/Nelibur/)
 
 ## Step 1: Create instance of JsonServiceClient
 `JsonServiceClient` requires the same paramas as [HttpClient](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)
