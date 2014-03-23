@@ -1,7 +1,7 @@
 - [Wiki home](https://github.com/Nelibur/Nelibur/wiki)
 
 ***
-
+* [[Contributing]]
 * [Why Nelibur on pure WCF?](https://github.com/Nelibur/Nelibur/wiki/Why-Nelibur-on-pure-WCF)
 
 ***
