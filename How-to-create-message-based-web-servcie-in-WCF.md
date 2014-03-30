@@ -97,11 +97,13 @@ public sealed class ClientProcessor : IPostWithResponse<CreateClientRequest>,
 
 In our example we've Post, Get, Delete and Put operations, so here's Bind
 ```csharp
-new SoapServiceProcessor()
-    .Bind<CreateClientRequest, ClientProcessor>()
-    .Bind<UpdateClientRequest, ClientProcessor>()
-    .Bind<DeleteClientRequest, ClientProcessor>()
-    .Bind<GetClientRequest, ClientProcessor>();
+SoapServiceProcessor.Configure(x =>
+{
+    x.Bind<CreateClientRequest, ClientProcessor>();
+    x.Bind<UpdateClientRequest, ClientProcessor>();
+    x.Bind<DeleteClientRequest, ClientProcessor>();
+    x.Bind<GetClientRequest, ClientProcessor>();
+});
 ```
 This mean, when the `SampleSoapService` receive `CreateClientRequest`, then appropriate method in the `ClientProcessor` will be called
 
