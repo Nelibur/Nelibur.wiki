@@ -95,14 +95,14 @@ public sealed class ClientProcessor : IPost<CreateClientRequest>,
 
     public object Get(GetClientRequest request)
     {
-        Console.WriteLine("GetWithResponse Request: {0}", request);
+        Console.WriteLine("Get Request: {0}", request);
         Client client = _clients.Single(x => x.Id == request.Id);
         return new ClientResponse { Id = client.Id, Email = client.Email };
     }
 
     public object Post(CreateClientRequest request)
     {
-        Console.WriteLine("PostWithResponse Request: {0}", request);
+        Console.WriteLine("Post Request: {0}", request);
         var client = new Client
             {
                 Id = Guid.NewGuid(),
@@ -114,7 +114,7 @@ public sealed class ClientProcessor : IPost<CreateClientRequest>,
 
     public object Put(UpdateClientRequest request)
     {
-        Console.WriteLine("PutWithResponse Request: {0}", request);
+        Console.WriteLine("Put Request: {0}", request);
         Client client = _clients.Single(x => x.Id == request.Id);
         client.Email = request.Email;
         return new ClientResponse { Id = client.Id, Email = client.Email };
