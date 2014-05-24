@@ -11,14 +11,14 @@ It's as simple as possible
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.PerCall)]
     public sealed class SampleSoapService : ISoapService
     {
-        public void Process(Message message)
+        public void ProcessOneWay(Message message)
         {
-            SoapServiceProcessor.Process(message);
+            NeliburSoapService.ProcessOneWay(message);
         }
 
-        public Message ProcessWithResponse(Message message)
+        public Message Process(Message message)
         {
-            return SoapServiceProcessor.ProcessWithResponse(message);
+            return NeliburSoapService.Process(message);
         }
     }
 ```
@@ -55,25 +55,25 @@ Now you can implement any [CRUD](http://en.wikipedia.org/wiki/Create,_read,_upda
 For example: `ClientProcessor` implements Post, Get, Delete and Put operations above a Client
 
 ```csharp
-public sealed class ClientProcessor : IPostWithResponse<CreateClientRequest>,
-                                    IGetWithResponse<GetClientRequest>,
-                                    IDelete<DeleteClientRequest>,
-                                    IPutWithResponse<UpdateClientRequest>
+public sealed class ClientProcessor : IPost<CreateClientRequest>,
+                                    IGet<GetClientRequest>,
+                                    IDeleteOneWay<DeleteClientRequest>,
+                                    IPute<UpdateClientRequest>
 {
     private static List<Client> _clients = new List<Client>();
 
-    public void Delete(DeleteClientRequest request)
+    public void DeleteOneWay(DeleteClientRequest request)
     {
         _clients = _clients.Where(x => x.Id != request.Id).ToList();
     }
 
-    public object GetWithResponse(GetClientRequest request)
+    public object Get(GetClientRequest request)
     {
         Client client = _clients.Single(x => x.Id == request.Id);
         return new ClientResponse { Id = client.Id, Email = client.Email };
     }
 
-    public object PostWithResponse(CreateClientRequest request)
+    public object Post(CreateClientRequest request)
     {
         var client = new Client
             {
@@ -84,7 +84,7 @@ public sealed class ClientProcessor : IPostWithResponse<CreateClientRequest>,
         return new ClientResponse { Id = client.Id, Email = client.Email };
     }
 
-    public object PutWithResponse(UpdateClientRequest request)
+    public object Put(UpdateClientRequest request)
     {
         Client client = _clients.Single(x => x.Id == request.Id);
         client.Email = request.Email;
@@ -97,7 +97,7 @@ public sealed class ClientProcessor : IPostWithResponse<CreateClientRequest>,
 
 In our example we've Post, Get, Delete and Put operations, so here's Bind
 ```csharp
-SoapServiceProcessor.Configure(x =>
+NeliburSoapService.Configure(x =>
 {
     x.Bind<CreateClientRequest, ClientProcessor>();
     x.Bind<UpdateClientRequest, ClientProcessor>();
