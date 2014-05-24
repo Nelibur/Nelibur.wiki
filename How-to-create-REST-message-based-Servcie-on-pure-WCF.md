@@ -11,44 +11,44 @@ It's as simple as possible
 [ServiceBehavior(InstanceContextMode = InstanceContextMode.PerCall)]
 public sealed class SampleWebService : IJsonService
 {
-    public void Delete(Message message)
+    public Message Delete(Message message)
     {
-        RestServiceProcessor.Process(message);
+        return NeliburRestService.Process(message);
     }
 
-    public Message DeleteWithResponse(Message message)
+    public void DeleteOneWay(Message message)
     {
-        return RestServiceProcessor.ProcessWithResponse(message);
+        NeliburRestService.ProcessOneWay(message);
     }
 
-    public void Get(Message message)
+    public Message Get(Message message)
     {
-        RestServiceProcessor.Process(message);
+        return NeliburRestService.Process(message);
     }
 
-    public Message GetWithResponse(Message message)
+    public void GetOneWay(Message message)
     {
-        return RestServiceProcessor.ProcessWithResponse(message);
+        NeliburRestService.ProcessOneWay(message);
     }
 
-    public void Post(Message message)
+    public Message Post(Message message)
     {
-        RestServiceProcessor.Process(message);
+        return NeliburRestService.Process(message);
     }
 
-    public Message PostWithResponse(Message message)
+    public void PostOneWay(Message message)
     {
-        return RestServiceProcessor.ProcessWithResponse(message);
+        NeliburRestService.ProcessOneWay(message);
     }
 
-    public void Put(Message message)
+    public Message Put(Message message)
     {
-        RestServiceProcessor.Process(message);
+        return NeliburRestService.Process(message);
     }
 
-    public Message PutWithResponse(Message message)
+    public void PutOneWay(Message message)
     {
-        return RestServiceProcessor.ProcessWithResponse(message);
+        NeliburRestService.ProcessOneWay(message);
     }
 }
 ```
@@ -80,27 +80,27 @@ Now you can implement any [CRUD](http://en.wikipedia.org/wiki/Create,_read,_upda
 For example: `ClientProcessor` implements Post, Get, Delete and Put operations above a Client
 
 ```csharp
-public sealed class ClientProcessor : IPostWithResponse<CreateClientRequest>,
-                                    IGetWithResponse<GetClientRequest>,
-                                    IDelete<DeleteClientRequest>,
-                                    IPutWithResponse<UpdateClientRequest>
+public sealed class ClientProcessor : IPost<CreateClientRequest>,
+                                    IGet<GetClientRequest>,
+                                    IDeleteOneWay<DeleteClientRequest>,
+                                    IPut<UpdateClientRequest>
 {
     private static List<Client> _clients = new List<Client>();
 
-    public void Delete(DeleteClientRequest request)
+    public void DeleteOneWay(DeleteClientRequest request)
     {
         Console.WriteLine("Delete Request: {0}\n", request);
         _clients = _clients.Where(x => x.Id != request.Id).ToList();
     }
 
-    public object GetWithResponse(GetClientRequest request)
+    public object Get(GetClientRequest request)
     {
         Console.WriteLine("GetWithResponse Request: {0}", request);
         Client client = _clients.Single(x => x.Id == request.Id);
         return new ClientResponse { Id = client.Id, Email = client.Email };
     }
 
-    public object PostWithResponse(CreateClientRequest request)
+    public object Post(CreateClientRequest request)
     {
         Console.WriteLine("PostWithResponse Request: {0}", request);
         var client = new Client
@@ -112,7 +112,7 @@ public sealed class ClientProcessor : IPostWithResponse<CreateClientRequest>,
         return new ClientResponse { Id = client.Id, Email = client.Email };
     }
 
-    public object PutWithResponse(UpdateClientRequest request)
+    public object Put(UpdateClientRequest request)
     {
         Console.WriteLine("PutWithResponse Request: {0}", request);
         Client client = _clients.Single(x => x.Id == request.Id);
@@ -127,7 +127,7 @@ The example the same as for SOAP message based service client, because all code 
 
 In our example we've Post, Get, Delete and Put operations, so here's Bind
 ```csharp
-RestServiceProcessor.Configure(x =>
+NeliburRestService.Configure(x =>
 {
     x.Bind<CreateClientRequest, ClientProcessor>();
     x.Bind<UpdateClientRequest, ClientProcessor>();
