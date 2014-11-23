@@ -11,6 +11,5 @@
 
 ## `Option<T>`
 
-`Option<T>` it's a monad, but we'll not talk about manod, lets take a look on usage
-`Option<T>` like `Nullable<T>`, if value can be null, use `Option<T>`. `Option<T>` doesn't has struct constrain like `Nullable<T>`.
+`Option<T>` it's a monad like `Nullable<T>`, if value can be null, use `Option<T>`. `Option<T>` doesn't has struct constrain like `Nullable<T>`. That's all what you need to know about this monad.
 
