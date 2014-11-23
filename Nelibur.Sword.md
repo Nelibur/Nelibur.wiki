@@ -1,0 +1,1 @@
+# Nelibur.Sword is a library to take with you in the battle of Clean Code.
