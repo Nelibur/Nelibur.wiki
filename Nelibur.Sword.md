@@ -3,6 +3,7 @@
 ## What to read
 * [Extended Thread Pool](http://www.codeproject.com/Articles/27358/Extended-Thread-Pool) your own extensible and configurable Thread Pool.
 * [Dynamic Visitor Pattern](http://www.codeproject.com/Articles/563043/Dynamic-Visitor-Pattern)
+* [MayBe monad: usage examples](http://www.codeproject.com/Articles/845601/MayBe-monad-usage-examples)
 
 ## Some useful types
 * `Option<T>`
@@ -13,3 +14,7 @@
 
 `Option<T>` it's MayBe monad like `Nullable<T>`, if value can be null, use `Option<T>`. `Option<T>` doesn't has struct constrain like `Nullable<T>`. That's all what you need to know about this monad.
 
+private static EmailRequest GetEmailRequest()
+{
+    return new EmailRequest { Recipient = "John Doe" };
+} 
