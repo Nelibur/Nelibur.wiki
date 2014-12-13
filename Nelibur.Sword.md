@@ -46,3 +46,51 @@ private static void DoWithWhereSample()
         .Do(x => ExecuteAction(x));
 } 
 ````
+
+### Map sample
+
+Another simple example. We want to check `EmailRequest`, if a request is valid create an `Email` and execute an action on the email instance
+
+```csharp
+private static void MapSample()
+{
+    GetEmailRequest()
+        .ToOption()
+        .Where(x => x.IsValid())
+        .Map(x => Email.From(x))
+        .Do(x => ExecuteAction(x));
+} 
+````
+
+### Match sample
+
+Match is similar to `Map`function, but it execute an `Action<T>` if input predicate is `true`
+
+```csharp
+private static void MatchSample()
+{
+    GetEmailRequest()
+        .ToOption()
+        .Where(x => x.IsValid())
+        .Map(x => Email.From(x))
+        .Match(x => IsLuckyRecipient(x.Recipient), x => ExecuteLuckyAction(x))
+        .Do(x => ExecuteAction(x));
+} 
+````
+
+### MatchType sample
+
+MatchType is similar to `Match` function, but execute an `Action<Target>` only if type of input value is the same as target type.
+
+```csharp
+private static void MatchTypeSample()
+{
+    GetEmailRequest()
+        .ToOption()
+        .Where(x => x.IsValid())
+        .Map(x => Email.From(x))
+        .MatchType<HappyEmail>(x => Console.WriteLine("Happy"))
+        .MatchType<QuickEmail>(x => Console.WriteLine("Quick"))
+        .Do(x => Console.WriteLine(x));
+} 
+````
