@@ -20,3 +20,29 @@ private static EmailRequest GetEmailRequest()
     return new EmailRequest { Recipient = "John Doe" };
 } 
 ````
+### Do sample
+
+This example shows how to execute an action if email request is not `null`.
+
+```csharp
+private static void DoSample()
+{
+    GetEmailRequest()
+        .ToOption()
+        .Do(x => ExecuteAction(x));
+} 
+````
+
+### Where sample
+
+This example shows how to filter data, for example we want execute an action only on valid `EmailRequest`
+
+```csharp
+private static void DoWithWhereSample()
+{
+    GetEmailRequest()
+        .ToOption()
+        .Where(x => x.IsValid())
+        .Do(x => ExecuteAction(x));
+} 
+````
