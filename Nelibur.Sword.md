@@ -14,7 +14,9 @@
 
 `Option<T>` it's MayBe monad like `Nullable<T>`, if value can be null, use `Option<T>`. `Option<T>` doesn't has struct constrain like `Nullable<T>`. That's all what you need to know about this monad.
 
+```csharp
 private static EmailRequest GetEmailRequest()
 {
     return new EmailRequest { Recipient = "John Doe" };
 } 
+````
